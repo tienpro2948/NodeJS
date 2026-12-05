@@ -1,0 +1,16 @@
+{
+  "name": "bai05-so-tinh-diem",
+  "version": "1.0.0",
+  "description": "Bai 4 - Bt04: Ung dung tinh diem hoc tap voi Express va Pug",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": { "node": ">=18" },
+  "author": "Nguyễn Trần Nhật Tiến",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.19.2",
+    "pug": "^3.0.2"
+  }
+}

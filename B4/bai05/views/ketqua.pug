@@ -1,0 +1,32 @@
+extends layout
+
+block noidung
+  section.tieu-de
+    h1 Phiếu điểm của #{hoTen}
+    p Điểm trung bình = 20% thường xuyên + 30% giữa kỳ + 50% cuối kỳ.
+  table.bang
+    thead
+      tr
+        th Đầu điểm
+        th.so Điểm
+        th.so Trọng số
+        th.so Quy đổi
+    tbody
+      each d in thanhPhan
+        tr
+          td= d.ten
+          td.so= so(d.diem)
+          td.so #{d.trongSo}%
+          td.so= so(d.dongGop)
+    tfoot
+      tr
+        td(colspan="3") Điểm trung bình
+        td.so= so(tb)
+  section.cham-bai
+    .khoanh
+      span= so(tb)
+    div
+      p.xep-loai(class=loai.lop)= loai.ten
+      p.ket-luan= dat ? 'Đạt môn học' : 'Chưa đạt môn học'
+      p.nhan-xet= loai.nhanXet
+  a.nut(href="/") Tính cho người khác

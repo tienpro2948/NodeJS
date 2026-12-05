@@ -1,0 +1,75 @@
+:root {
+  --giay: #f3f8fe;
+  --giay-dam: #ffffff;
+  --ke: #c3d7ee;
+  --le: #d64045;
+  --muc: #1b3a8a;
+  --but-do: #c92a2a;
+  --mute: #4a5f86;
+  --xanh: #1f7a4d;
+  --cam: #b86a00;
+  --chu: "Mali", "Be Vietnam Pro", cursive, system-ui, sans-serif;
+  --thuong: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --giay: #0f1a30; --giay-dam: #16254a; --ke: #223764; --le: #ff7b7b; --muc: #dbe7ff; --but-do: #ff8a8a; --mute: #9fb3dc; --xanh: #6fe0a6; --cam: #ffbe5c; }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; color: var(--muc); font: 400 1rem/1.7 var(--thuong); background-color: var(--giay);
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 31px, var(--ke) 31px, var(--ke) 32px);
+}
+:focus-visible { outline: 3px solid var(--but-do); outline-offset: 3px; }
+h1, h2 { font-family: var(--chu); line-height: 1.25; margin: 0; }
+h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); }
+h2 { font-size: 1.4rem; margin-bottom: .75rem; }
+
+/* Trang vở có lề đỏ */
+.vo { position: relative; min-height: 100vh; max-width: 54rem; margin: 0 auto; padding: 0 1.25rem 0 2.75rem; }
+.vo::before { content: ""; position: absolute; left: 1.6rem; top: 0; bottom: 0; width: 2px; background: var(--le); opacity: .7; }
+.dau { padding: 1.5rem 0 .5rem; }
+.ten-vo { font: 700 1.4rem var(--chu); color: var(--muc); text-decoration: none; }
+main { padding-bottom: 2rem; }
+.tieu-de { margin: 1.5rem 0 1.5rem; }
+.tieu-de p { margin: .5rem 0 0; color: var(--mute); }
+
+/* Biểu mẫu */
+.phieu { display: grid; gap: 1.25rem; padding: 1.5rem; background: var(--giay-dam); border: 2px solid var(--muc); border-radius: 6px; }
+.luoi { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1.25rem; }
+.o-nhap { display: grid; gap: .25rem; }
+label { font-weight: 700; }
+small { color: var(--mute); }
+input { width: 100%; padding: .6rem .8rem; font: 500 1.1rem var(--chu); color: var(--muc); background: var(--giay); border: 2px solid var(--muc); border-radius: 6px; }
+input::placeholder { color: var(--mute); opacity: .7; }
+.nut { display: inline-block; justify-self: start; padding: .65rem 1.4rem; font: 700 1rem var(--thuong); text-decoration: none; cursor: pointer;
+  color: var(--giay); background: var(--muc); border: 2px solid var(--muc); border-radius: 6px; }
+.nut:hover { background: var(--but-do); border-color: var(--but-do); color: #fff; }
+
+/* Thông báo lỗi viết bằng bút đỏ */
+.loi { margin-bottom: 1.25rem; padding: 1rem 1.25rem; background: var(--giay-dam); border: 2px solid var(--but-do); border-radius: 6px; }
+.loi-tieu-de { margin: 0 0 .25rem; font: 700 1.15rem var(--chu); color: var(--but-do); }
+.loi ul { margin: 0; padding-left: 1.25rem; }
+
+/* Bảng điểm */
+.bang { width: 100%; border-collapse: collapse; background: var(--giay-dam); border: 2px solid var(--muc); }
+.bang th, .bang td { padding: .6rem .9rem; text-align: left; border-bottom: 1px solid var(--ke); }
+.bang thead th { color: var(--giay); background: var(--muc); font-weight: 500; }
+.bang tfoot td { font: 700 1.1rem var(--chu); border-top: 2px solid var(--muc); border-bottom: 0; }
+.so { text-align: right !important; font-family: var(--chu); }
+.quy-doi { margin-top: 2.5rem; }
+
+/* Điểm được khoanh tròn bằng bút đỏ */
+.cham-bai { display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; margin: 2rem 0; }
+.khoanh { display: grid; place-items: center; min-width: 9.5rem; height: 8rem; padding: 0 1.5rem; color: var(--but-do);
+  font: 700 3.4rem/1 var(--chu); border: 4px solid var(--but-do); border-radius: 52% 48% 55% 45% / 48% 56% 44% 52%; transform: rotate(-4deg); }
+.xep-loai { margin: 0; font: 700 2rem/1.2 var(--chu); }
+.xep-loai.tot { color: var(--xanh); } .xep-loai.kha { color: var(--muc); } .xep-loai.tb { color: var(--cam); } .xep-loai.yeu { color: var(--but-do); }
+.ket-luan { margin: .25rem 0 0; font-weight: 700; }
+.nhan-xet { margin: .25rem 0 0; color: var(--mute); max-width: 26rem; }
+.ma-loi { margin: 0; font: 700 4rem/1 var(--chu); color: var(--but-do); }
+
+.chan { padding: 1.5rem 0 2rem; color: var(--mute); font-size: .9rem; }
+@media (max-width: 36rem) {
+  .vo { padding-left: 2.25rem; padding-right: 1rem; }
+  .vo::before { left: 1.2rem; }
+}

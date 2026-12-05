@@ -1,0 +1,52 @@
+extends layout
+
+block noidung
+  section.tieu-de
+    h1 Tính điểm trung bình
+    p Nhập ba đầu điểm, sổ sẽ tính theo trọng số và xếp loại cho bạn.
+  if loi && loi.length
+    .loi(role="alert")
+      p.loi-tieu-de Cần sửa #{loi.length} chỗ trước khi tính:
+      ul
+        each l in loi
+          li= l
+  form.phieu(action="/tinh-diem" method="post" novalidate)
+    .o-nhap
+      label(for="hoTen") Họ và tên
+      input#hoTen(name="hoTen" type="text" maxlength="60" autocomplete="name" value=cu.hoTen placeholder="Nguyễn Văn A")
+    .luoi
+      .o-nhap
+        label(for="thuongXuyen") Điểm thường xuyên
+        small chiếm 20%
+        input#thuongXuyen(name="thuongXuyen" type="text" inputmode="decimal" value=cu.thuongXuyen placeholder="0 đến 10")
+      .o-nhap
+        label(for="giuaKy") Điểm giữa kỳ
+        small chiếm 30%
+        input#giuaKy(name="giuaKy" type="text" inputmode="decimal" value=cu.giuaKy placeholder="0 đến 10")
+      .o-nhap
+        label(for="cuoiKy") Điểm cuối kỳ
+        small chiếm 50%
+        input#cuoiKy(name="cuoiKy" type="text" inputmode="decimal" value=cu.cuoiKy placeholder="0 đến 10")
+    button.nut(type="submit") Tính điểm
+  section.quy-doi
+    h2 Cách xếp loại
+    table.bang
+      tbody
+        tr
+          td.so 9,0 trở lên
+          td Xuất sắc
+        tr
+          td.so 8,0 đến dưới 9,0
+          td Giỏi
+        tr
+          td.so 6,5 đến dưới 8,0
+          td Khá
+        tr
+          td.so 5,0 đến dưới 6,5
+          td Trung bình
+        tr
+          td.so 4,0 đến dưới 5,0
+          td Yếu
+        tr
+          td.so Dưới 4,0
+          td Kém

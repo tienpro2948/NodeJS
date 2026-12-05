@@ -1,0 +1,15 @@
+{
+  "name": "bai04-tram-gac",
+  "version": "1.0.0",
+  "description": "Bai 4 - Bt03: He thong giam sat truy cap voi Express",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": { "node": ">=18" },
+  "author": "Nguyễn Trần Nhật Tiến",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

@@ -129,4 +129,4 @@ Trong Postman, đổi biến `baseUrl` thành link Render rồi chạy lại col
 Lưu ý: gói Free của Render tạm ngủ sau 15 phút không có truy cập, lần mở đầu tiên mất khoảng 1 phút.
 
 ### Link ứng dụng đã triển khai
-[**DÁN-LINK-RENDER-VÀO-ĐÂY**](https://bep-viec-tienpro2948.onrender.com/)
+https://bep-viec-tienpro2948.onrender.com/

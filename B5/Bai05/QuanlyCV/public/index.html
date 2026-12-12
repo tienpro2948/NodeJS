@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bếp Việc</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:680px;margin:auto;padding:16px;background:#fff8ee;color:#33261d}
+h1{color:#c2410c}
+form,li{background:#fff;border:1px solid #f1d9bd;border-radius:10px;padding:12px}
+form{display:grid;gap:8px}
+input,textarea,select,button{font:inherit;padding:8px;border:1px solid #d6bfa5;border-radius:8px}
+button{cursor:pointer;background:#fff}
+button.chinh{background:#c2410c;color:#fff}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+ul{list-style:none;padding:0;display:grid;gap:10px}
+li p{margin:6px 0}
+#loi{color:#b91c1c}
+</style>
+</head>
+<body>
+<h1>🍳 Bếp Việc</h1>
+<form id="f">
+  <input name="title" placeholder="Tiêu đề" required maxlength="100">
+  <textarea name="description" placeholder="Mô tả"></textarea>
+  <label>Thời hạn <input type="date" name="dueDate" required></label>
+  <label>Ưu tiên <select name="priority"><option value="low">Thấp</option><option value="medium" selected>Vừa</option><option value="high">Cao</option></select></label>
+  <label>Trạng thái <select name="status"><option value="pending">Chờ làm</option><option value="in_progress">Đang làm</option><option value="completed">Hoàn thành</option></select></label>
+  <button class="chinh">Lưu công việc</button>
+  <button type="reset">Hủy</button>
+</form>
+<p id="loi"></p>
+<nav>
+  <button data-q="">Tất cả</button>
+  <button data-q="?status=completed">Đã hoàn thành</button>
+  <button data-q="?priority=high">Ưu tiên cao</button>
+</nav>
+<ul id="ds"></ul>
+<script>
+const $ = s => document.querySelector(s);
+const f = $('#f');
+let boLoc = '', dangSua = null;
+
+async function api(path, method = 'GET', body) {
+  const res = await fetch('/api/tasks' + path, {
+    method,
+    headers: body ? { 'Content-Type': 'application/json' } : {},
+    body: body ? JSON.stringify(body) : undefined
+  });
+  const json = await res.json();
+  if (!res.ok) throw new Error((json.errors || [json.message]).join(', '));
+  return json.data;
+}
+
+async function chay(viec) {
+  $('#loi').textContent = '';
+  try { await viec(); await tai(); }
+  catch (e) { $('#loi').textContent = e.message; }
+}
+
+function the(tag, text) {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  return el;
+}
+
+async function tai() {
+  const ds = await api(boLoc);
+  $('#ds').replaceChildren(...ds.map(t => {
+    const li = document.createElement('li');
+    const xong = the('button', '✅ Xong');
+    const sua = the('button', '✏️ Sửa');
+    const xoa = the('button', '🗑️ Xóa');
+    xong.onclick = () => chay(() => api('/' + t._id, 'PUT', { status: 'completed' }));
+    xoa.onclick = () => { if (confirm('Xóa công việc này?')) chay(() => api('/' + t._id, 'DELETE')); };
+    sua.onclick = () => {
+      dangSua = t._id;
+      for (const k of ['title', 'description', 'priority', 'status']) f.elements[k].value = t[k];
+      f.elements.dueDate.value = t.dueDate.slice(0, 10);
+      scrollTo(0, 0);
+    };
+    li.append(
+      the('strong', t.title),
+      the('p', t.description),
+      the('p', `📅 ${t.dueDate.slice(0, 10)} · ${f.elements.priority.querySelector(`[value=${t.priority}]`).text} · ${f.elements.status.querySelector(`[value=${t.status}]`).text} · ${t.nhietDo}`),
+      xong, ' ', sua, ' ', xoa
+    );
+    return li;
+  }));
+  if (!ds.length) $('#ds').append(the('li', 'Chưa có công việc nào.'));
+}
+
+f.onsubmit = e => {
+  e.preventDefault();
+  const body = Object.fromEntries(new FormData(f));
+  chay(async () => {
+    await api(dangSua ? '/' + dangSua : '', dangSua ? 'PUT' : 'POST', body);
+    f.reset();
+  });
+};
+f.onreset = () => { dangSua = null; };
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => { boLoc = b.dataset.q; chay(() => {}); });
+chay(() => {});
+</script>
+</body>
+</html>

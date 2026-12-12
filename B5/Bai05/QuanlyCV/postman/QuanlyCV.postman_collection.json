@@ -1,0 +1,352 @@
+{
+ "info": {
+  "name": "Bep Viec - QuanlyCV",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "baseUrl",
+   "value": "http://localhost:3000"
+  },
+  {
+   "key": "taskId",
+   "value": ""
+  }
+ ],
+ "item": [
+  {
+   "name": "01 Thêm công việc",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/api/tasks",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"title\":\"Nộp bài 05\",\"description\":\"Đẩy code lên GitHub\",\"dueDate\":\"2026-12-20\",\"priority\":\"high\"}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test(\"Status 201\", () => pm.response.to.have.status(201));",
+       "pm.collectionVariables.set(\"taskId\", pm.response.json().data._id);"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "02 Danh sách",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/tasks",
+    "header": []
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test(\"Status 200\", () => pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "03 Chi tiết",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/tasks/{{taskId}}",
+    "header": []
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test(\"Status 200\", () => pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "04 Cập nhật",
+   "request": {
+    "method": "PUT",
+    "url": "{{baseUrl}}/api/tasks/{{taskId}}",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"status\":\"completed\"}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test(\"Status 200\", () => pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "05 Lọc hoàn thành",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/tasks?status=completed",
+    "header": []
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test(\"Status 200\", () => pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "06 Lọc ưu tiên cao",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/tasks?priority=high",
+    "header": []
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test(\"Status 200\", () => pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "07 Lỗi: thiếu tiêu đề",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/api/tasks",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"dueDate\":\"2026-12-20\"}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test(\"Status 400\", () => pm.response.to.have.status(400));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "08 Lỗi: priority sai",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/api/tasks",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"title\":\"A\",\"dueDate\":\"2026-12-20\",\"priority\":\"urgent\"}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test(\"Status 400\", () => pm.response.to.have.status(400));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "09 Lỗi: ngày sai",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/api/tasks",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"title\":\"A\",\"dueDate\":\"ngày mai\"}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test(\"Status 400\", () => pm.response.to.have.status(400));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "10 Lỗi: JSON hỏng",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/api/tasks",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"title\":"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test(\"Status 400\", () => pm.response.to.have.status(400));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "11 Lỗi: bộ lọc sai",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/tasks?status=abc",
+    "header": []
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test(\"Status 400\", () => pm.response.to.have.status(400));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "12 Lỗi: ID sai",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/tasks/123",
+    "header": []
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test(\"Status 400\", () => pm.response.to.have.status(400));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "13 Lỗi: body rỗng",
+   "request": {
+    "method": "PUT",
+    "url": "{{baseUrl}}/api/tasks/{{taskId}}",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test(\"Status 400\", () => pm.response.to.have.status(400));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "14 Xóa",
+   "request": {
+    "method": "DELETE",
+    "url": "{{baseUrl}}/api/tasks/{{taskId}}",
+    "header": []
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test(\"Status 200\", () => pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "15 Lỗi: đã xóa nên 404",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/tasks/{{taskId}}",
+    "header": []
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test(\"Status 404\", () => pm.response.to.have.status(404));"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

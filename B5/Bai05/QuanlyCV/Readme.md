@@ -71,35 +71,27 @@ Mở http://localhost:3000 để dùng giao diện web.
 ![Khởi động server](images/02-npm-start.png)
 
 ### Bước 5: Kiểm thử bằng Postman
-Import file `postman/QuanlyCV.postman_collection.json`, gửi lần lượt các request.
+Bộ test nằm ở `postman/QuanlyCV.postman_collection.json` (có thể Import vào Postman). Ở đây bộ test được chạy bằng **Newman**, công cụ dòng lệnh của Postman.
 
-**Thêm công việc (201)**
-![Thêm công việc](images/03-post-201.png)
+Giữ server đang chạy, mở cửa sổ PowerShell thứ hai tại thư mục dự án:
+```powershell
+npx.cmd --yes newman run postman/QuanlyCV.postman_collection.json
+```
 
-**Danh sách công việc (200)**
-![Danh sách](images/04-get-list.png)
-
-**Chi tiết công việc (200)**
-![Chi tiết](images/05-get-detail.png)
-
-**Cập nhật công việc (200)**
-![Cập nhật](images/06-put.png)
-
-**Lọc công việc đã hoàn thành (200)**
-![Lọc hoàn thành](images/07-filter-status.png)
-
-**Lọc công việc ưu tiên cao (200)**
-![Lọc ưu tiên cao](images/08-filter-priority.png)
-
-**Dữ liệu không hợp lệ (400)**
-![Dữ liệu không hợp lệ](images/09-invalid-400.png)
-
-**Xóa công việc (200)**
-![Xóa](images/10-delete.png)
+| Request | Nội dung | Mã mong đợi |
+|---|---|---|
+| 01 | Thêm công việc | 201 |
+| 02, 03 | Danh sách, chi tiết | 200 |
+| 04 | Cập nhật | 200 |
+| 05, 06 | Lọc đã hoàn thành, lọc ưu tiên cao | 200 |
+| 07, 08, 09, 10 | Thiếu tiêu đề, priority sai, ngày sai, JSON hỏng | 400 |
+| 11, 12, 13 | Bộ lọc sai, ID sai, body rỗng | 400 |
+| 14 | Xóa | 200 |
+| 15 | Xem công việc đã xóa | 404 |
 
 ### Kết quả cuối cùng
-**Chạy toàn bộ collection (gồm cả các trường hợp 400, 404)**
-![Kết quả Run collection](images/12-runner.png)
+**15 request, 15 kiểm tra, 0 lỗi**
+![Kết quả kiểm thử](images/12-runner.png)
 
 **Giao diện web**
 ![Giao diện web](images/16-giao-dien.png)

@@ -1,0 +1,38 @@
+<%- include('../partials/header', { title: title }) %>
+
+<section class="card form-card">
+  <h1><%= title %></h1>
+  <% const action = isNew ? '/books' : '/books/' + book.ma; %>
+  <form method="post" action="<%= action %>">
+    <% const fields = [
+      { name: 'ma', label: 'Mã sách', placeholder: 'VD: SP011', readonly: !isNew },
+      { name: 'ten', label: 'Tên sách', placeholder: 'Nhập tên sách' },
+      { name: 'tacGia', label: 'Tác giả', placeholder: 'Nhập tên tác giả' },
+      { name: 'theLoai', label: 'Thể loại', placeholder: 'VD: Tiểu thuyết, Thiếu nhi' },
+      { name: 'namXuatBan', label: 'Năm xuất bản', type: 'number', placeholder: 'VD: 2020' },
+      { name: 'soLuong', label: 'Số lượng', type: 'number', placeholder: 'VD: 5' }
+    ]; %>
+
+    <% fields.forEach((f) => { %>
+      <div class="field">
+        <label for="<%= f.name %>"><%= f.label %></label>
+        <input
+          id="<%= f.name %>"
+          name="<%= f.name %>"
+          type="<%= f.type || 'text' %>"
+          value="<%= book[f.name] %>"
+          placeholder="<%= f.placeholder %>"
+          class="<%= errors[f.name] ? 'invalid' : '' %>"
+          <%= f.readonly ? 'readonly' : '' %>>
+        <% if (errors[f.name]) { %><small class="error"><%= errors[f.name] %></small><% } %>
+      </div>
+    <% }) %>
+
+    <div class="actions">
+      <button class="btn" type="submit">Lưu sách</button>
+      <a href="<%= isNew ? '/books' : '/books/' + book.ma %>">Hủy</a>
+    </div>
+  </form>
+</section>
+
+<%- include('../partials/footer') %>

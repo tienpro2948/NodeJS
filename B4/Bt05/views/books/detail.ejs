@@ -1,0 +1,23 @@
+<%- include('../partials/header', { title: book.ten }) %>
+
+<article class="card detail">
+  <span class="tag"><%= book.theLoai %></span>
+  <h1><%= book.ten %></h1>
+  <dl>
+    <dt>Mã sách</dt><dd><%= book.ma %></dd>
+    <dt>Tác giả</dt><dd><%= book.tacGia %></dd>
+    <dt>Thể loại</dt><dd><%= book.theLoai %></dd>
+    <dt>Năm xuất bản</dt><dd><%= book.namXuatBan %></dd>
+    <dt>Số lượng</dt><dd><%= book.soLuong %></dd>
+  </dl>
+
+  <div class="actions">
+    <a class="btn" href="/books/<%= book.ma %>/edit">Sửa</a>
+    <form method="post" action="/books/<%= book.ma %>/delete" onsubmit="return confirm('Bạn chắc chắn muốn xóa sách này?');">
+      <button class="btn danger" type="submit">Xóa</button>
+    </form>
+    <a href="/books">← Quay lại danh sách</a>
+  </div>
+</article>
+
+<%- include('../partials/footer') %>

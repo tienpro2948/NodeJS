@@ -1,0 +1,33 @@
+<%- include('../partials/header', { title: 'Danh sách sách' }) %>
+
+<section class="hero">
+  <h1>Tủ sách ven biển</h1>
+  <p>Đang có <strong><%= total %></strong> đầu sách trong kho.</p>
+
+  <form class="search" action="/books" method="get">
+    <input type="search" name="q" value="<%= q %>" placeholder="Tìm theo mã, tên, tác giả, thể loại (không cần gõ dấu)">
+    <button class="btn" type="submit">Tìm</button>
+    <% if (q) { %><a href="/books">Xóa tìm kiếm</a><% } %>
+  </form>
+</section>
+
+<% if (msg) { %>
+  <div class="alert success"><%= msg %></div>
+<% } %>
+
+<% if (books.length === 0) { %>
+  <p class="empty">Không có cuốn nào khớp với "<%= q %>". Thử từ khóa khác nhé!</p>
+<% } else { %>
+  <div class="grid">
+    <% books.forEach((b) => { %>
+      <article class="card">
+        <span class="tag"><%= b.theLoai %></span>
+        <h3><a href="/books/<%= b.ma %>"><%= b.ten %></a></h3>
+        <p class="muted"><%= b.tacGia %> · <%= b.namXuatBan %></p>
+        <p class="code">Mã <%= b.ma %> · còn <%= b.soLuong %> cuốn</p>
+      </article>
+    <% }) %>
+  </div>
+<% } %>
+
+<%- include('../partials/footer') %>
